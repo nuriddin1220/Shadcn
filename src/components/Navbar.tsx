@@ -1,6 +1,6 @@
 "use client"
 
-import { LogOutIcon, Moon, Settings, SquareMenu, Sun, User } from "lucide-react"
+import { LogOutIcon, Moon, Settings, Sun, User } from "lucide-react"
 import Link from "next/link"
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -14,6 +14,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { useTheme } from "next-themes"
+import { SidebarTrigger } from "./ui/sidebar"
 
 
 
@@ -24,7 +25,7 @@ const Navbar = () => {
   return (
     <nav className="p-4 flex  items-center justify-between">
         {/* left side  */}
-            collapseButton
+            <SidebarTrigger/>
         { /*right side*/ }
         <div className="flex items-center gap-4">
             <Link href="/">Dashboard</Link>

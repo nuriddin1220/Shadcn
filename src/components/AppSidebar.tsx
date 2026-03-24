@@ -10,11 +10,11 @@ import {
     SidebarMenu, 
     SidebarMenuButton, 
     SidebarMenuItem,
-    SidebarMenuSubButton
+    SidebarSeparator
   } from './ui/sidebar';
 import Link from 'next/link';
 import Image from 'next/image';
-import { DropdownMenu, DropdownMenuTrigger } from './ui/dropdown-menu';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './ui/dropdown-menu';
 
 const items = [
   {
@@ -47,19 +47,20 @@ const items = [
 
 const AppSidebar = () => {
   return (
-    <Sidebar>
+    <Sidebar collapsible='icon' side='left'>
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton asChild>
                   <Link href="/">
-                      <Image src="/tesla.svg"  alt="logo" width={20} height={20}/>
+                      <Image src="/tesla.svg"  alt="logo" width={20} height={20} />
                       <span>Lama Dev</span>
                   </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarHeader>
+        <SidebarSeparator/>
         <SidebarContent>
           <SidebarGroup>
             <SidebarGroupLabel>Application</SidebarGroupLabel>
@@ -86,9 +87,14 @@ const AppSidebar = () => {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                     <SidebarMenuButton>
-                        <User2/>Nuriddin Sharipov<ChevronUp/>
+                        <User2/>Nuriddin Sharipov<ChevronUp className='ml-auto'/>
                     </SidebarMenuButton>
                 </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                  <DropdownMenuItem>Account</DropdownMenuItem>
+                  <DropdownMenuItem>Settings</DropdownMenuItem>
+                  <DropdownMenuItem>Sign out</DropdownMenuItem>
+                </DropdownMenuContent>
               </DropdownMenu>
             </SidebarMenuItem>
           </SidebarMenu>
